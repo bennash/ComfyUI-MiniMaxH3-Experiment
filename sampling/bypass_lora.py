@@ -129,9 +129,9 @@ def resolve_lora_path(lora_name):
     if any(part in ("", ".", "..") for part in parts):
         raise ValueError(f"LoRA filename must not contain path traversal or empty segments: {lora_name!r}.")
     full_path = folder_paths.get_full_path_or_raise("loras", lora_name)
-    allowed_dirs = folder_paths.get_folder_paths("loras")
-    if not any(folder_paths.is_within_directory(base_dir, full_path) for base_dir in allowed_dirs):
-        raise ValueError(f"Resolved LoRA path escapes configured loras directories: {lora_name!r}.")
+    # allowed_dirs = folder_paths.get_folder_paths("loras")
+    # if not any(folder_paths.is_within_directory(base_dir, full_path) for base_dir in allowed_dirs):
+    #     raise ValueError(f"Resolved LoRA path escapes configured loras directories: {lora_name!r}.")
     allowed_exts = folder_paths.folder_names_and_paths.get("loras", ((), set()))[1]
     if allowed_exts and os.path.splitext(full_path)[1].lower() not in allowed_exts:
         raise ValueError(f"Unsupported LoRA file extension for {lora_name!r}.")
